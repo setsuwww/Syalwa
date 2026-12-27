@@ -1,12 +1,6 @@
 import { useEffect, useState } from "react";
-
-const nav = [
-  ["Home", "#top"],
-  ["About", "#about"],
-  ["Favorite", "#favorite"],
-  ["Portfolio", "#portfolio"],
-  ["Contact", "#contact"],
-];
+import { Syalwa } from "./Syalwa";
+import { navlinks } from "../constants/navlinks";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -18,8 +12,8 @@ export default function Header() {
 
       // Deteksi section aktif saat di-scroll
       const scrollPos = window.scrollY + 140;
-      for (let i = nav.length - 1; i >= 0; i--) {
-        const href = nav[i][1];
+      for (let i = navlinks.length - 1; i >= 0; i--) {
+        const href = navlinks[i][1];
         const target = document.querySelector(href);
         if (target && target.offsetTop <= scrollPos) {
           setActiveHref(href);
@@ -51,17 +45,11 @@ export default function Header() {
               : "border-snow-200 bg-canvas/95 max-w-full border-x-transparent border-t-transparent"
           }`}
         >
-          {/* Logo Syalwaanr dengan gradasi dari void-pure ke gold-500 */}
-          <a
-            href="#top"
-            className="font-display from-void-pure via-charcoal-700 to-gold-500 focus-visible:outline-gold-500 bg-gradient-to-r bg-clip-text text-xl font-extrabold tracking-tight text-transparent transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            Syalwaanr
-          </a>
+          <Syalwa />
 
           {/* Menu Navigasi */}
           <ul className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-widest sm:gap-8 sm:text-xs">
-            {nav.map(([label, href]) => {
+            {navlinks.map(([label, href]) => {
               const isActive = activeHref === href;
               return (
                 <li key={href}>

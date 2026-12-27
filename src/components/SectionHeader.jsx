@@ -29,10 +29,10 @@ export default function SectionHeader({
           .from(
             ".sec-title-char",
             {
-              yPercent: 110,
+              y: 18,
               opacity: 0,
               stagger: 0.025,
-              duration: 0.75,
+              duration: 0.65,
               ease: "expo.out",
             },
             "-=0.25"
@@ -51,20 +51,24 @@ export default function SectionHeader({
   return (
     <div ref={headerRef} className={className}>
       {/* Eyebrow: kotak kecil gold + nomor indeks + label */}
-      <div className="sec-eyebrow mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
-        <span className="bg-gold-500 inline-block h-1.5 w-1.5" aria-hidden="true" />
+      <div className="sec-eyebrow mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-widest">
+        <span
+          className="bg-gold-500 inline-block h-1.5 w-1.5"
+          aria-hidden="true"
+        />
         <span className="text-charcoal-500">
           {index} / {label}
         </span>
       </div>
 
-      {/* Judul Utama dengan karakter terpecah untuk animasi reveal */}
-      <h2 className="font-display text-charcoal-600 text-4xl font-bold uppercase tracking-tight sm:text-5xl">
+      {/* Judul Utama: tanpa overflow-hidden agar ekor huruf "g" di font Syne utuh */}
+      <h2 className="font-display text-charcoal-600 text-3xl font-bold tracking-tight sm:text-4xl">
         {title.split("").map((ch, i) => (
-          <span key={i} className="inline-block overflow-hidden align-bottom">
-            <span className="sec-title-char inline-block whitespace-pre will-change-transform">
-              {ch}
-            </span>
+          <span
+            key={i}
+            className="sec-title-char inline-block whitespace-pre will-change-transform"
+          >
+            {ch}
           </span>
         ))}
       </h2>

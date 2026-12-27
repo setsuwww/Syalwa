@@ -32,7 +32,6 @@ const projects = [
       { name: "Next.js", role: "App Router & SSR" },
       { name: "TypeScript", role: "Type-Safe Architecture" },
       { name: "Tailwind CSS", role: "Utility Styling" },
-      { name: "shadcn/ui", role: "Accessible UI System" },
       { name: "Firebase", role: "Auth & Firestore DB" },
     ],
     liveLink: "#",

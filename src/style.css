@@ -1,16 +1,26 @@
 @import "tailwindcss";
 
+@custom-variant dark-surface (&:where([data-surface="dark"], [data-surface="dark"] *));
+
 @font-face {
-  font-family: "PlusJakartaSans";
-  src: url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+  font-family: "InstrumentSans";
+  src: url("/fonts/InstrumentSans-Variable.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Figtree";
-  src: url("/fonts/Figtree-Variable.ttf") format("truetype");
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Praise";
+  src: url("/fonts/Praise-Regular.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -109,8 +119,9 @@
   --color-gold-950: var(--gold-950);
 
   /* Font Display */
-  --font-heading: "Figtree", sans-serif;
-  --font-sans: "PlusJakartaSans", sans-serif
+  --font-heading: "Montserrat", sans-serif;
+  --font-sans: "InstrumentSans", sans-serif;
+  --font-script: "Praise", sans-serif;
 }
 
 /* Base styling agar seluruh halaman otomatis mengikuti kanvas zero-harsh */
@@ -127,7 +138,7 @@
     font-family: var(--font-heading);
   }
 
-  p, span {
+  p {
     font-family: var(--font-sans);
   }
 
@@ -135,4 +146,8 @@
     background-color: var(--void-pure);
     color: var(--snow-pure);
   }
+}
+
+.font-script {
+    font-family: var(--font-script);
 }

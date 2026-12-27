@@ -142,18 +142,20 @@ export default function Hero() {
       ref={rootRef}
       className="bg-canvas text-void-pure mx-auto grid max-w-6xl items-center gap-14 overflow-hidden px-6 pb-28 pt-20 md:grid-cols-[1.25fr_1fr] md:pt-28"
     >
-      {/* ==================== KOLOM KIRI: TEKS FUTURISTIC CLEAN ==================== */}
       <div>
         {/* Metadata teknis kecil */}
-        <div className="hero-meta mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
+        <div className="hero-meta mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-widest">
           <span className="bg-void-pure inline-block h-1.5 w-1.5" />
           <span className="text-charcoal-500">{data.role}</span>
         </div>
 
-        {/* Nama dengan hierarki tajam */}
-        <h1 className="font-display text-charcoal-800 text-[clamp(3.25rem,10vw,6.5rem)] font-bold uppercase leading-[0.90] tracking-tight">
+        {/* Nama dengan hierarki tajam: ekor huruf "y" aman + jarak baris tetap rapat */}
+        <h1 className="font-heading text-charcoal-800 text-[clamp(3.25rem,12vw,5.5rem)] font-semibold leading-[0.98] tracking-tighter">
           {data.name.map((n, i) => (
-            <span key={n} className="block overflow-hidden">
+            <span
+              key={n}
+              className="block overflow-hidden pb-[0.22em] -mb-[0.22em]"
+            >
               <span
                 className="hero-name-line block select-none will-change-transform"
               >
@@ -162,6 +164,7 @@ export default function Hero() {
             </span>
           ))}
         </h1>
+
 
         {/* Intro */}
         <p className="hero-intro text-charcoal-600 mt-8 max-w-md text-base leading-relaxed">

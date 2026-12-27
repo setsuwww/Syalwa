@@ -1,12 +1,6 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-
-const navLinks = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Favorite", href: "#favorite" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Contact", href: "#contact" },
-];
+import { Syalwa } from "./Syalwa";
+import { navlinks } from "../constants/navlinks";
 
 const socialLinks = [
   { label: "Instagram", href: "https://instagram.com" },
@@ -18,18 +12,13 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-void-pure text-snow-pure border-charcoal-800 border-t">
+    <footer data-surface="dark" className="bg-void-pure text-snow-pure border-charcoal-800 border-t">
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
         {/* Bagian Atas Footer: Brand, Navigasi & Tombol Back to Top */}
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           {/* Kolom Brand */}
           <div className="max-w-sm">
-            <a
-              href="#top"
-              className="font-display from-snow-pure via-snow-200 to-gold-400 inline-block bg-gradient-to-r bg-clip-text text-2xl font-extrabold tracking-tight text-transparent transition-opacity hover:opacity-85"
-            >
-              Syalwaanr
-            </a>
+            <Syalwa />
             <p className="text-charcoal-400 mt-3 text-sm leading-relaxed">
               Marketing, Personal Assistant &amp; Web Explorer. Mengubah ide
               yang masih berantakan menjadi karya yang rapi dan enak dilihat.
@@ -43,7 +32,7 @@ export default function Footer() {
                 Navigation
               </p>
               <ul className="space-y-2.5 font-mono text-xs">
-                {navLinks.map((item) => (
+                {navlinks.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
