@@ -9,9 +9,9 @@ import Contact from "./section/Contact";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#F4F2FB] font-body text-[#23204A] antialiased">
+    <div>
       <Header />
-      
+
       <main>
         <Hero />
         <About />
@@ -19,9 +19,9 @@ export default function App() {
         <Portfolio />
         <Contact />
       </main>
-      
+
       <Footer />
-      
+
     </div>
   );
 }

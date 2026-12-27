@@ -1,22 +1,138 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap");
-
-/* Tailwind v4 (plugin @tailwindcss/vite). Jika memakai Tailwind v3,
-   ganti baris di bawah dengan tiga direktif:
-   @tailwind base; @tailwind components; @tailwind utilities; */
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/Figtree-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-@media (prefers-reduced-motion: reduce) {
+:root {
+  color-scheme: light;
+
+  /* SNOW — Warm Alabaster / Off-White (#f9f8f2 sebagai titik paling terang) */
+  --snow-pure: #f9f8f2; /* Titik paling terang (kanvas utama) */
+  --snow-50: #f2f0e8;   /* Latar surface / kartu lembut */
+  --snow-100: #eae7dc;  /* Permukaan elevated / hover lembut */
+  --snow-200: #dedad0;  /* Border halus (subtle) */
+  --snow-300: #cdc8bc;  /* Border tegas / garis crosshair */
+
+  /* CHARCOAL — Warm Neutral Grays (jembatan harmonis #f9f8f2 ke #272727) */
+  --charcoal-300: #aba69b; /* Teks placeholder / watermark halus */
+  --charcoal-400: #878379; /* Muted / metadata */
+  --charcoal-500: #66635b; /* Teks sekunder / aksen nama kedua */
+  --charcoal-600: #4f4d47; /* Teks paragraf / intro nyaman dibaca */
+  --charcoal-700: #3d3c38; /* Aksen gelap sekunder */
+  --charcoal-800: #31312f; /* Hover tombol utama */
+  --charcoal-900: #2b2b2a; /* Panel gelap elevated */
+
+  /* VOID — Charcoal Chic (#272727 sebagai titik paling hitam, zero harsh) */
+  --void-900: #31312f;  /* Soft ink */
+  --void-950: #2b2b2a;  /* Deep charcoal */
+  --void-pure: #272727; /* Titik paling hitam (teks utama, tombol, pixel cover) */
+
+  --gold-50: #fbf9f1;   /* Tint emas super tipis untuk highlight permukaan */
+  --gold-100: #f4eed8;  /* Latar badge / subtle surface */
+  --gold-200: #e8dbb2;  /* Border aksen lembut */
+  --gold-300: #d9c282;  /* Champagne gold lembut */
+  --gold-400: #c8a856;  /* Warm satin gold */
+  --gold-500: #b58e36;  /* Primary brand gold (elegan di atas #f9f8f2) */
+  --gold-600: #997326;  /* Hover state / teks emas yang terbaca jelas */
+  --gold-700: #7a591d;  /* Antique gold pekat */
+  --gold-800: #63471b;  /* Deep bronze gold */
+  --gold-900: #523b1a;  /* Dark espresso gold */
+  --gold-950: #2f200b;
+
+  /* SEMANTIC TOKENS */
+  --bg-canvas: var(--snow-pure);
+  --bg-surface: var(--snow-50);
+  --bg-surface-hover: var(--snow-100);
+
+  --border-subtle: var(--snow-200);
+  --border-strong: var(--snow-300);
+
+  --text-primary: var(--void-pure);
+  --text-secondary: var(--charcoal-500);
+  --text-muted: var(--charcoal-400);
+}
+
+/* Mendaftarkan token ke utility class Tailwind */
+@theme inline {
+  /* Semantic Colors -> menghasilkan bg-canvas, bg-surface, text-primary, dll */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  /* Palette Colors -> menghasilkan bg-snow-50, text-charcoal-500, bg-void-pure, dll */
+  --color-snow-pure: var(--snow-pure);
+  --color-snow-50: var(--snow-50);
+  --color-snow-100: var(--snow-100);
+  --color-snow-200: var(--snow-200);
+  --color-snow-300: var(--snow-300);
+
+  --color-charcoal-300: var(--charcoal-300);
+  --color-charcoal-400: var(--charcoal-400);
+  --color-charcoal-500: var(--charcoal-500);
+  --color-charcoal-600: var(--charcoal-600);
+  --color-charcoal-700: var(--charcoal-700);
+  --color-charcoal-800: var(--charcoal-800);
+  --color-charcoal-900: var(--charcoal-900);
+
+  --color-void-900: var(--void-900);
+  --color-void-950: var(--void-950);
+  --color-void-pure: var(--void-pure);
+
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-gold-800: var(--gold-800);
+  --color-gold-900: var(--gold-900);
+  --color-gold-950: var(--gold-950);
+
+  /* Font Display */
+  --font-heading: "Figtree", sans-serif;
+  --font-sans: "PlusJakartaSans", sans-serif
+}
+
+/* Base styling agar seluruh halaman otomatis mengikuti kanvas zero-harsh */
+@layer base {
   html {
-    scroll-behavior: auto;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  p, span {
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--void-pure);
+    color: var(--snow-pure);
   }
 }
