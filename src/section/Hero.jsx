@@ -6,7 +6,7 @@ const data = {
   role: "Marketing & Administrative",
   intro:
     "Aku suka mengubah ide yang masih berantakan jadi karya yang rapi dan enak dilihat.",
-  imageSrc: "/foto.jpeg", // Ganti dengan path foto kamu
+  imageSrc: "/foto.jpeg",
   imageAlt: "Syalwa Nabila Raihan",
 };
 
@@ -76,23 +76,28 @@ export default function Hero() {
             "-=0.4"
           );
 
-        /* ---------- 2. Efek Pixel Dissolve saat Hover Image ---------- */
+        /* ---------- 2. Pixel Dissolve Sekali Jalan (Menetap Selamanya) ---------- */
         const pixels = frame.querySelectorAll(".pixel-tile");
         const label = frame.querySelector(".pixel-label");
         const img = frame.querySelector(".reveal-img");
 
-        // Timeline paused untuk efek pixel menghilang perlahan
-        const revealTl = gsap.timeline({ paused: true });
+        let isRevealed = false;
+
+        const revealTl = gsap.timeline({
+          paused: true,
+          onComplete: () => {
+            // Sembunyikan overlay pixel sepenuhnya dari DOM painting setelah selesai
+            gsap.set([pixels, label], { display: "none" });
+          },
+        });
 
         revealTl
-          // Teks "Hover Me" memudar duluan
           .to(label, {
             opacity: 0,
             y: -6,
             duration: 0.25,
             ease: "power2.out",
           })
-          // Kotak-kotak hitam menyusut & menghilang acak seperti pixel
           .to(
             pixels,
             {
@@ -101,13 +106,12 @@ export default function Hero() {
               duration: 0.45,
               ease: "power2.inOut",
               stagger: {
-                amount: 0.55, // Total durasi penyebaran pixel
-                from: "random", // Hilang acak satu per satu
+                amount: 0.55,
+                from: "random",
               },
             },
             "-=0.15"
           )
-          // Foto di belakang sedikit zoom-out halus agar terasa hidup
           .fromTo(
             img,
             { scale: 1.08, filter: "grayscale(100%) contrast(1.05)" },
@@ -120,15 +124,20 @@ export default function Hero() {
             0.1
           );
 
-        const onFrameEnter = () => revealTl.play();
-        const onFrameLeave = () => revealTl.reverse();
+        const handleRevealOnce = () => {
+          if (isRevealed) return;
+          isRevealed = true;
+          frame.classList.remove("cursor-pointer");
+          revealTl.play();
+        };
 
-        frame.addEventListener("mouseenter", onFrameEnter);
-        frame.addEventListener("mouseleave", onFrameLeave);
+        // Mendukung hover (desktop) maupun click/tap (mobile) — hanya terpicu 1x
+        frame.addEventListener("mouseenter", handleRevealOnce, { once: true });
+        frame.addEventListener("click", handleRevealOnce, { once: true });
 
         return () => {
-          frame.removeEventListener("mouseenter", onFrameEnter);
-          frame.removeEventListener("mouseleave", onFrameLeave);
+          frame.removeEventListener("mouseenter", handleRevealOnce);
+          frame.removeEventListener("click", handleRevealOnce);
         };
       }, root);
 
@@ -151,27 +160,24 @@ export default function Hero() {
 
         {/* Nama dengan hierarki tajam: ekor huruf "y" aman + jarak baris tetap rapat */}
         <h1 className="font-heading text-charcoal-800 text-[clamp(3.25rem,12vw,5.5rem)] font-semibold leading-[0.98] tracking-tighter">
-          {data.name.map((n, i) => (
+          {data.name.map((n) => (
             <span
               key={n}
-              className="block overflow-hidden pb-[0.22em] -mb-[0.22em]"
+              className="-mb-[0.22em] block overflow-hidden pb-[0.22em]"
             >
-              <span
-                className="hero-name-line block select-none will-change-transform"
-              >
+              <span className="hero-name-line block select-none will-change-transform">
                 {n}
               </span>
             </span>
           ))}
         </h1>
 
-
         {/* Intro */}
         <p className="hero-intro text-charcoal-600 mt-8 max-w-md text-base leading-relaxed">
           {data.intro}
         </p>
 
-        {/* Tombol CTA: Sudut tajam modern (bukan kapsul bulat) */}
+        {/* Tombol CTA */}
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <a
             href="#portfolio"
@@ -182,7 +188,7 @@ export default function Hero() {
           </a>
           <a
             href="#contact"
-            className="hero-cta border-void-pure/30 text-void-pure hover:border-snow-300 hover:bg-snow-100 inline-flex items-center px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-widest border transition-colors"
+            className="hero-cta border-void-pure/30 text-void-pure hover:border-snow-300 hover:bg-snow-100 inline-flex items-center border px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-widest transition-colors"
           >
             Hubungi
           </a>
@@ -191,7 +197,6 @@ export default function Hero() {
 
       {/* ==================== KOLOM KANAN: FRAME CROSSHAIR + PIXEL REVEAL ==================== */}
       <div className="relative mx-auto flex w-full max-w-[24rem] items-center justify-center p-8">
-        {/* 4 Garis Crosshair melampaui sudut kotak (persis seperti referensi gambar) */}
         <span
           aria-hidden="true"
           className="hero-crosshair-line bg-void-pure/40 pointer-events-none absolute inset-x-0 top-6 h-px origin-center"
@@ -214,14 +219,14 @@ export default function Hero() {
           ref={frameRef}
           className="hero-frame-box bg-void-pure relative aspect-square w-full cursor-pointer overflow-hidden select-none"
         >
-          {/* Layer 1 (Paling Bawah): Foto Asli */}
+          {/* Layer 1: Foto Asli */}
           <img
             src={data.imageSrc}
             alt={data.imageAlt}
             className="reveal-img h-full w-full object-cover will-change-transform"
           />
 
-          {/* Layer 2 (Tengah): Grid 10x10 Pixel Hitam yang menghilang satu per satu */}
+          {/* Layer 2: Grid 10x10 Pixel Hitam */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 grid grid-cols-10 grid-rows-10"
@@ -234,7 +239,7 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Layer 3 (Paling Atas): Teks "Hover Me / To review image" */}
+          {/* Layer 3: Teks Ajakan */}
           <div className="pixel-label pointer-events-none absolute inset-0 flex flex-col items-start justify-center px-10 sm:px-14">
             <span className="text-snow-pure font-sans text-sm font-normal tracking-wide">
               Hover / Click Me
