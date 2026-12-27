@@ -70,7 +70,7 @@ export default function Portfolio() {
         {/* Header Section Reusable */}
         <SectionHeader
           index="03"
-          label="Selected Work"
+          label="Selected Project"
           title="Portofolio"
           note="Karya pilihan yang dibangun dengan struktur kode rapi dan antarmuka yang bersih."
           className="mb-12 md:mb-14"

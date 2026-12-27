@@ -181,7 +181,7 @@ export default function Hero() {
             href="#contact"
             className="hero-cta border-void-pure/30 text-void-pure hover:border-void-pure hover:bg-snow-100 inline-flex items-center px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-widest border transition-colors"
           >
-            Hubungi aku
+            Hubungi
           </a>
         </div>
       </div>

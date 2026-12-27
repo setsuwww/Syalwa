@@ -59,7 +59,7 @@ export default function SectionHeader({
       </div>
 
       {/* Judul Utama dengan karakter terpecah untuk animasi reveal */}
-      <h2 className="font-display text-void-pure text-4xl font-bold uppercase tracking-tight sm:text-5xl">
+      <h2 className="font-display text-charcoal-600 text-4xl font-bold uppercase tracking-tight sm:text-5xl">
         {title.split("").map((ch, i) => (
           <span key={i} className="inline-block overflow-hidden align-bottom">
             <span className="sec-title-char inline-block whitespace-pre will-change-transform">
