@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { setupAnimations } from "../../lib/gsap";
 
 const contact = {
-  email: "syalwa@gmail.com",
+  email: "syalwanabila.77@gmail.com",
   links: [
     { label: "Instagram", href: "https://instagram.com" },
     { label: "LinkedIn", href: "https://linkedin.com" },
