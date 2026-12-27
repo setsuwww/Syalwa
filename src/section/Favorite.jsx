@@ -266,7 +266,7 @@ export default function Favorites() {
                 </div>
 
                 {/* Judul Kategori */}
-                <h3 className="font-display text-void-pure text-2xl font-bold tracking-tight">
+                <h3 className="font-display text-charcoal-500 text-2xl font-bold tracking-tight">
                   {category.title}
                 </h3>
                 <p className="text-charcoal-500 mt-1 text-xs">

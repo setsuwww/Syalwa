@@ -71,7 +71,7 @@ export default function ContactTop() {
             <span className="text-charcoal-300">04 / Contact</span>
           </div>
 
-          <h2 className="font-display text-snow-pure text-[clamp(2.5rem,6.5vw,4.5rem)] font-semibold leading-[0.98] tracking-tight">
+          <h2 className="font-display text-snow-pure text-[clamp(2.5rem,5.5vw,3.5rem)] uppercase font-semibold leading-[1.2] tracking-tight">
             Punya proyek atau ide?
             <br />
             <span className="bg-linear-to-r from-gold-400 to-gold-200 bg-clip-text text-transparent">

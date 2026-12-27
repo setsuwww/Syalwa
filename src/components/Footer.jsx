@@ -12,7 +12,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer data-surface="dark" className="bg-void-pure text-snow-pure border-charcoal-800 border-t">
+    <footer
+      data-surface="dark"
+      className="bg-void-pure text-snow-pure border-charcoal-800 border-t"
+    >
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
         {/* Bagian Atas Footer: Brand, Navigasi & Tombol Back to Top */}
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
@@ -32,13 +35,13 @@ export default function Footer() {
                 Navigation
               </p>
               <ul className="space-y-2.5 font-mono text-xs">
-                {navlinks.map((item) => (
-                  <li key={item.href}>
+                {navlinks.map(([label, href]) => (
+                  <li key={href}>
                     <a
-                      href={item.href}
+                      href={href}
                       className="text-charcoal-300 hover:text-snow-pure transition-colors"
                     >
-                      {item.label}
+                      {label}
                     </a>
                   </li>
                 ))}
@@ -81,9 +84,8 @@ export default function Footer() {
         {/* Bagian Bawah Footer: Copyright & Status */}
         <div className="border-charcoal-800 text-charcoal-400 mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 font-mono text-xs sm:flex-row sm:items-center">
           <p>
-            © {year}{" "}
-            <span className="text-snow-200">Syalwa Nabila Raihan</span>. All
-            rights reserved.
+            © {year} <span className="text-snow-200">Syalwa Nabila Raihan</span>
+            . All rights reserved.
           </p>
 
           <p className="flex items-center gap-2">

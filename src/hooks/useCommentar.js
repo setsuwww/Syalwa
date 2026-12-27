@@ -6,7 +6,7 @@ const STORAGE_QUOTA_KEY = "syalwa_guestbook_device_quota_v1";
 const ADMIN_PIN_HASH =
   "6fdc7ef11ff77098f6ec6d2b781c6591ef300c2c04a9950565858274ca21aeef";
 
-const IS_MAINTENANCE = true;
+const IS_MAINTENANCE = false;
 
 async function sha256(text) {
   const data = new TextEncoder().encode(text);

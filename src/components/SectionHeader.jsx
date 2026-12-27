@@ -62,7 +62,7 @@ export default function SectionHeader({
       </div>
 
       {/* Judul Utama: tanpa overflow-hidden agar ekor huruf "g" di font Syne utuh */}
-      <h2 className="font-display text-charcoal-600 text-3xl font-bold tracking-tight sm:text-4xl">
+      <h2 className="font-display text-charcoal-500 text-3xl font-bold tracking-tight sm:text-4xl">
         {title.split("").map((ch, i) => (
           <span
             key={i}

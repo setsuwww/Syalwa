@@ -235,7 +235,7 @@ export default function Portfolio() {
                       <span>Case Study</span>
                     </div>
 
-                    <h3 className="font-display text-void-pure text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+                    <h3 className="font-display text-charcoal-500 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
                       {p.fullTitle}
                     </h3>
 
