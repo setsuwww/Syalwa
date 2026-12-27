@@ -33,7 +33,7 @@ export default function AboutMeText({ paragraphs }) {
     <div ref={textRef}>
       <SectionHeader index="01" label="Profile" title="Tentang aku" />
 
-      <div className="text-charcoal-600 mt-8 space-y-5 text-base leading-relaxed md:text-lg">
+      <div className="text-charcoal-600 mt-8 space-y-5 text-sm md:text-base leading-relaxed">
         {paragraphs.map((p) => (
           <p key={p} className="about-para will-change-transform">
             {p}

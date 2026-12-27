@@ -151,7 +151,7 @@ export default function Hero() {
         </div>
 
         {/* Nama dengan hierarki tajam */}
-        <h1 className="font-display text-void-pure text-[clamp(3.25rem,10vw,6.5rem)] font-bold uppercase leading-[0.90] tracking-tight">
+        <h1 className="font-display text-charcoal-800 text-[clamp(3.25rem,10vw,6.5rem)] font-bold uppercase leading-[0.90] tracking-tight">
           {data.name.map((n, i) => (
             <span key={n} className="block overflow-hidden">
               <span
@@ -164,7 +164,7 @@ export default function Hero() {
         </h1>
 
         {/* Intro */}
-        <p className="hero-intro text-charcoal-600 border-snow-300 mt-8 max-w-md border-l-2 pl-4 text-base leading-relaxed">
+        <p className="hero-intro text-charcoal-600 mt-8 max-w-md text-base leading-relaxed">
           {data.intro}
         </p>
 
@@ -172,14 +172,14 @@ export default function Hero() {
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <a
             href="#portfolio"
-            className="hero-cta bg-void-pure text-snow-pure hover:bg-charcoal-800 inline-flex items-center gap-2.5 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-widest transition-colors"
+            className="hero-cta bg-charcoal-800 text-snow-pure hover:bg-charcoal-700 inline-flex items-center gap-2.5 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-widest transition-colors"
           >
             <span>Lihat karya</span>
             <span aria-hidden="true">↗</span>
           </a>
           <a
             href="#contact"
-            className="hero-cta border-void-pure/30 text-void-pure hover:border-void-pure hover:bg-snow-100 inline-flex items-center px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-widest border transition-colors"
+            className="hero-cta border-void-pure/30 text-void-pure hover:border-snow-300 hover:bg-snow-100 inline-flex items-center px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-widest border transition-colors"
           >
             Hubungi
           </a>
@@ -234,10 +234,10 @@ export default function Hero() {
           {/* Layer 3 (Paling Atas): Teks "Hover Me / To review image" */}
           <div className="pixel-label pointer-events-none absolute inset-0 flex flex-col items-start justify-center px-10 sm:px-14">
             <span className="text-snow-pure font-sans text-sm font-normal tracking-wide">
-              Hover Me
+              Hover / Click Me
             </span>
             <span className="text-snow-pure/90 mt-1 font-sans text-sm font-normal tracking-wide">
-              To review image
+              To Review image
             </span>
           </div>
         </div>

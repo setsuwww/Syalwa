@@ -97,7 +97,7 @@ export default function CommentList({
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <div className="flex items-center space-x-2 mb-2">
+                        <div className="flex items-center space-x-2">
                           <UserCircle2 />
                           <span className="font-display text-void-pure text-sm font-bold">
                             {c.name}
